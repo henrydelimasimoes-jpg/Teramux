@@ -1,63 +1,75 @@
-# Aleatory MD - Bot de WhatsApp
-<div align="center">
-<img src="https://dl.dropboxusercontent.com/scl/fi/cy83v9jlstlha87nperqg/1746565321013.jpeg?rlkey=mcmx2prlb1hl49b87u9055lam&dl=0" alt="Aleatory MD - BOT" width="300" />
+# React + TypeScript + Vite
 
-[![Author](https://img.shields.io/badge/Autor-Aleatory-red.svg?style=for-the-badge&logo=github)](https://github.com/NuevaGeneracionALB/aleatory-md.git)
-</div>
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 📋 Descrição
+Currently, two official plugins are available:
 
-Aleatory MD é um bot avançado para WhatsApp com diversos recursos e funcionalidades. Disponível exclusivamente na [Bronxyshost.com](https://bronxyshost.com).
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🚀 Início Rápido
+## React Compiler
 
-### Requisitos
-- Conta na Bronxyshost
-- WhatsApp
-- Conhecimentos básicos de hospedagem
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 📚 Tutoriais
+## Expanding the ESLint configuration
 
-1. **Cadastro e Recarga**
-   - [Como se cadastrar e recarregar](https://youtu.be/BY6SlQj7oQw?si=Dm86Y-VFcY_5XI2G)
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-2. **Uso do Bot**
-   - [Como utilizar um Bot existente](https://youtu.be/DDi1bdccZmc?si=2CtfheORG3jnO1Xu)
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-3. **Hospedagem**
-   - [Como hospedar seu próprio Bot](https://youtu.be/z6vD3GXzMhs?si=tnowlaVdQGD7MqUd)
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## 💬 Suporte
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Precisa de ajuda? Entre em nosso grupo de suporte:
-[Grupo WhatsApp](https://chat.whatsapp.com/CvuO9AI5wMz87LY8DgmHGm)
+```
 
-## 📝 Direitos de Uso
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-Este projeto é proprietário e possui código-fonte protegido. Todos os direitos reservados.
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-### ❌ Restrições
-- Não é permitido distribuir cópias modificadas
-- Não é permitido remover a autoria
-- Não é permitido usar comercialmente sem autorização
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-### ✅ Permissões
-- Usar o bot conforme disponibilizado na Bronxyshost.com
-- Personalizar textos/mensagens através dos arquivos de configuração:
-  - `dados/configurar.json` - Configurações gerais
-  - `dados/links.json` - Links personalizados 
-  - `dados/menus` - Textos dos menus
-
-A modificação é permitida APENAS nos arquivos JSON de configuração mencionados acima. Qualquer outra alteração no código-fonte é proibida.
-
-© 2025 Aleatory. Todos os direitos reservados.
-
-## ⭐ Apoie o Projeto
-
-Se você gostou do projeto, considere:
-- Dar uma estrela no GitHub
-- Compartilhar com amigos
-- Contribuir com melhorias
-
----
-Desenvolvido com ❤️ por Aleatory
+```

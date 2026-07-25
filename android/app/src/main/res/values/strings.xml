@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AleatoryMD</string>
+    <string name="title_activity_main">AleatoryMD</string>
+    <string name="package_name">com.seunome.aleatorymd</string>
+    <string name="custom_url_scheme">com.seunome.aleatorymd</string>
+</resources>
